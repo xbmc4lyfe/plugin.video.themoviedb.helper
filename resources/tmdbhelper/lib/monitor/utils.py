@@ -1,4 +1,5 @@
-from tmdbhelper.lib.addon.plugin import get_condvisibility
+from tmdbhelper.lib.addon.plugin import get_condvisibility, get_infolabel
+from jurialmunkey.parser import try_int
 from jurialmunkey.window import get_property
 
 
@@ -33,8 +34,12 @@ def container(widget_id=''):
     return f'Container({widget_id}).' if widget_id else 'Container.'
 
 
+def python_window_property(window_id, key):
+    return get_infolabel(f'Window({window_id}).Property(TMDbHelper.{key})')
+
+
 def widget_id(window_id):
     window_id = window_id if get_condvisibility(CV_USE_LOCAL_CONTAINER) else None
     if window_id in PYTHON_WINDOW_IDS:
-        return
+        return try_int(python_window_property(window_id, 'WidgetContainer'))
     return get_property('WidgetContainer', window_id=window_id, is_type=int)

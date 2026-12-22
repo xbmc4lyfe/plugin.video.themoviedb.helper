@@ -1,4 +1,5 @@
 import xbmc
+import tmdbhelper.lib.monitor.utils as monitor_utils
 from tmdbhelper.lib.addon.plugin import get_infolabel
 from jurialmunkey.window import WindowChecker
 from tmdbhelper.lib.monitor.pollerstate import PollerWindowState
@@ -156,6 +157,8 @@ class Poller(WindowChecker):
     def is_on_modal(self):
         if self.is_current_window_xml(WINDOW_XML_MODAL):
             return True
+        if self.current_window in monitor_utils.PYTHON_WINDOW_IDS:
+            return bool(monitor_utils.python_window_property(self.current_window, WINDOW_PROPERTY_MODAL))
         if self.get_window_property(WINDOW_PROPERTY_MODAL):
             return True
         return False
