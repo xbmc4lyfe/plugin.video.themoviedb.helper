@@ -93,6 +93,8 @@ class PollerWindowState:
         return self.get_widget_container()
 
     def get_widget_container(self):
+        if self.is_local_widget_container and self.current_window_id in monitor_utils.PYTHON_WINDOW_IDS:
+            return
         try:
             return try_int(self.widget_window.getProperty('TMDbHelper.WidgetContainer'))
         except RuntimeError:  # Window closed between reading its id and fetching it

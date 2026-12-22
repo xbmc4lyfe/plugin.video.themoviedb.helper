@@ -2,6 +2,9 @@ from tmdbhelper.lib.addon.plugin import get_condvisibility
 from jurialmunkey.window import get_property
 
 
+# Kodi can destroy a Python window between Window(id) and getProperty().
+PYTHON_WINDOW_IDS = range(13000, 13100)
+
 CV_USE_LOCAL_CONTAINER = "Skin.HasSetting(TMDbHelper.UseLocalWidgetContainer)"
 
 
@@ -32,4 +35,6 @@ def container(widget_id=''):
 
 def widget_id(window_id):
     window_id = window_id if get_condvisibility(CV_USE_LOCAL_CONTAINER) else None
+    if window_id in PYTHON_WINDOW_IDS:
+        return
     return get_property('WidgetContainer', window_id=window_id, is_type=int)
